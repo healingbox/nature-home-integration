@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  nature-home-integration:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nature-home-integration
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    # network_mode: host # Uncomment if you want the container to use the host's network stack
+    # This can be useful for MQTT discovery if the broker is on the host,
+    # but be aware of potential port conflicts.
+    # Otherwise, ensure your MQTT_BROKER_URL uses an IP address accessible from the container's bridge network.
+    volumes:
+      - ./logs:/app/logs # Optional: for persistent logs
